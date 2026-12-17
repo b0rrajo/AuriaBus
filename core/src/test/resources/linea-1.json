@@ -1,0 +1,2060 @@
+[
+    {
+        "result": {
+            "data": {
+                "json": {
+                    "explotacion": {
+                        "id": 30001,
+                        "nombre": "Ourense",
+                        "slug": "ourense",
+                        "activa": true,
+                        "colorAcento": null,
+                        "heroBadge": "SERVICIO DE AUTOBÚS URBANO",
+                        "heroTitulo": "Ourense",
+                        "heroSubtitulo": "Autobús urbano de Ourense",
+                        "heroDescripcion": "Consulta las líneas, horarios y paradas de todas las rutas urbanas de Ourense.",
+                        "heroImagenUrl": "/media/explotaciones/30001/hero_95333030.png",
+                        "avisoTexto": null,
+                        "avisoTipo": "rojo",
+                        "avisoCtaPrimariaTexto": "Últimos avisos",
+                        "avisoCtaPrimariaUrl": null,
+                        "avisoCtaSecundariaTexto": null,
+                        "avisoCtaSecundariaUrl": null,
+                        "logoPrincipalUrl": "/media/explotaciones/30001/logo-principal_bb20ab9c.png",
+                        "logoPrincipalEnlaceUrl": "https://ourense.avanzagrupo.com/",
+                        "logoSecundarioUrl": null,
+                        "footerCopyright": null,
+                        "creadoPor": 1,
+                        "createdAt": "2026-09-04T08:01:34.000Z",
+                        "updatedAt": "2026-12-14T12:13:45.000Z"
+                    },
+                    "navegacion": [
+                        {
+                            "id": 1,
+                            "explotacionId": 30001,
+                            "parentId": null,
+                            "titulo": "Lineas y horarios",
+                            "url": "https://servicios-especiales.avanzagrupo.com/ourense/lineas",
+                            "activa": true,
+                            "orden": 0,
+                            "createdAt": "2026-09-05T09:23:14.000Z",
+                            "updatedAt": "2026-09-07T18:01:04.000Z"
+                        },
+                        {
+                            "id": 30001,
+                            "explotacionId": 30001,
+                            "parentId": null,
+                            "titulo": "Tarifas y títulos",
+                            "url": "https://ourense.avanzagrupo.com/tarifas-y-titulos",
+                            "activa": true,
+                            "orden": 1,
+                            "createdAt": "2026-09-07T18:02:29.000Z",
+                            "updatedAt": "2026-09-07T18:02:29.000Z"
+                        },
+                        {
+                            "id": 60001,
+                            "explotacionId": 30001,
+                            "parentId": null,
+                            "titulo": "Atención al cliente",
+                            "url": "https://hola-ourense.avanzagrupo.com/hc/es-es/p/Inicio",
+                            "activa": true,
+                            "orden": 2,
+                            "createdAt": "2026-09-07T18:04:46.000Z",
+                            "updatedAt": "2026-09-07T18:04:46.000Z"
+                        },
+                        {
+                            "id": 60002,
+                            "explotacionId": 30001,
+                            "parentId": null,
+                            "titulo": "Avisos",
+                            "url": "https://ourense.avanzagrupo.com/avisos",
+                            "activa": true,
+                            "orden": 3,
+                            "createdAt": "2026-09-07T18:05:22.000Z",
+                            "updatedAt": "2026-09-07T18:05:22.000Z"
+                        },
+                        {
+                            "id": 90001,
+                            "explotacionId": 30001,
+                            "parentId": 1,
+                            "titulo": "Todas las líneas",
+                            "url": "https://servicios-especiales.avanzagrupo.com/ourense",
+                            "activa": true,
+                            "orden": 0,
+                            "createdAt": "2026-09-07T18:07:04.000Z",
+                            "updatedAt": "2026-12-01T15:59:00.000Z"
+                        },
+                        {
+                            "id": 2,
+                            "explotacionId": 30001,
+                            "parentId": 1,
+                            "titulo": "Cómo ir...",
+                            "url": "https://ourense.avanzagrupo.com/lineas-y-horarios/como-ir-a",
+                            "activa": true,
+                            "orden": 1,
+                            "createdAt": "2026-09-05T09:23:31.000Z",
+                            "updatedAt": "2026-09-07T18:07:17.000Z"
+                        }
+                    ],
+                    "footerEnlaces": [
+                        {
+                            "id": 1,
+                            "explotacionId": 30001,
+                            "titulo": "Aviso legal",
+                            "url": "https://ourense.avanzagrupo.com/aviso-legal",
+                            "activa": true,
+                            "orden": 0,
+                            "createdAt": "2026-09-07T18:08:59.000Z",
+                            "updatedAt": "2026-09-07T18:08:59.000Z"
+                        },
+                        {
+                            "id": 2,
+                            "explotacionId": 30001,
+                            "titulo": "Política de Privacidad",
+                            "url": "https://ourense.avanzagrupo.com/politica-de-privacidad",
+                            "activa": true,
+                            "orden": 1,
+                            "createdAt": "2026-09-07T18:09:27.000Z",
+                            "updatedAt": "2026-09-07T18:09:27.000Z"
+                        },
+                        {
+                            "id": 3,
+                            "explotacionId": 30001,
+                            "titulo": "Política de Cookies",
+                            "url": "https://ourense.avanzagrupo.com/politica-de-cookies",
+                            "activa": true,
+                            "orden": 2,
+                            "createdAt": "2026-09-07T18:09:44.000Z",
+                            "updatedAt": "2026-09-07T18:09:44.000Z"
+                        },
+                        {
+                            "id": 4,
+                            "explotacionId": 30001,
+                            "titulo": "Política de Calidad",
+                            "url": "https://avanzagrupo.com/calidad/",
+                            "activa": true,
+                            "orden": 3,
+                            "createdAt": "2026-09-07T18:10:07.000Z",
+                            "updatedAt": "2026-09-07T18:10:07.000Z"
+                        },
+                        {
+                            "id": 5,
+                            "explotacionId": 30001,
+                            "titulo": "Calidad y Medioambiente",
+                            "url": "https://ourense.avanzagrupo.com/calidad-y-medioambiente",
+                            "activa": true,
+                            "orden": 4,
+                            "createdAt": "2026-09-07T18:10:33.000Z",
+                            "updatedAt": "2026-09-07T18:10:33.000Z"
+                        },
+                        {
+                            "id": 6,
+                            "explotacionId": 30001,
+                            "titulo": "Canal Ético",
+                            "url": "https://whistleblowersoftware.com/secure/995617f6-7cd7-4f4d-a60e-80f575cc11b1",
+                            "activa": true,
+                            "orden": 5,
+                            "createdAt": "2026-09-07T18:10:59.000Z",
+                            "updatedAt": "2026-09-07T18:10:59.000Z"
+                        }
+                    ],
+                    "linea": {
+                        "id": 30001,
+                        "explotacionId": 30001,
+                        "nombre": "1",
+                        "slug": "linea-1",
+                        "color": "#000A99",
+                        "modoRecorrido": "ida_vuelta",
+                        "nombreTrayecto": null,
+                        "itinerarioIda": ".",
+                        "itinerarioVuelta": null,
+                        "mapaTrazadoUrl": "/media/lineas/30001/30001/mapa-trazado_3ec22888.png",
+                        "imagenCabeceraUrl": "/media/lineas/30001/30001/imagen-cabecera_5abefe8b.jpg",
+                        "tituloCabecera": "Línea 1",
+                        "trayectoCabecera": "6º Instituto - Berrocás",
+                        "tituloCabeceraColor": "#6294E4",
+                        "degradadoCabeceraColor": "#000000",
+                        "degradadoCabeceraInicio": 50,
+                        "degradadoCabeceraMedio": 30,
+                        "degradadoCabeceraFin": 8,
+                        "degradadoCabeceraDireccion": "derecha",
+                        "mostrarRecorrido": true,
+                        "activa": true,
+                        "orden": 0,
+                        "createdAt": "2026-09-04T10:54:22.000Z",
+                        "updatedAt": "2026-12-17T10:21:05.000Z"
+                    },
+                    "horarios": [
+                        {
+                            "id": 150111,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "08:00",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150112,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "08:40",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150113,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "09:20",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150114,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "10:00",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150115,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "10:40",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150116,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "11:20",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150117,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "12:00",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150118,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "12:40",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150119,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "13:20",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150120,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "14:00",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150121,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "14:40",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390001,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "15:20",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390002,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "16:00",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390003,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "16:40",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390004,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "17:20",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390005,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "18:00",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390006,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "18:40",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390007,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "19:20",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390008,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "20:00",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390009,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "20:40",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390010,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "21:20",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390011,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "ida",
+                            "hora": "22:00",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390012,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "08:00",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390013,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "08:40",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390014,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "09:20",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390015,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "10:00",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390016,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "10:40",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390017,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "11:20",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390018,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "12:00",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390019,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "12:40",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390020,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "13:20",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390021,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "14:00",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 390022,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "14:40",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150122,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "15:20",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150123,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "16:00",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150124,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "16:40",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150125,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "17:20",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150126,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "18:00",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150127,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "18:40",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150128,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "19:20",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150129,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "20:00",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150130,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "20:40",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150131,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "21:20",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150132,
+                            "lineaId": 30001,
+                            "tipoDia": "domingo_festivo",
+                            "sentido": "vuelta",
+                            "hora": "22:00",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150001,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "06:45",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150002,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "07:15",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150003,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "07:45",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150004,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "08:15",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150005,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "08:45",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150006,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "09:15",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150007,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "09:45",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150008,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "10:15",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150009,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "10:45",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150010,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "11:15",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150011,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "11:45",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150012,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "12:15",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150013,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "12:45",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150014,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "13:15",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150015,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "13:45",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150016,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "14:15",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150017,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "14:45",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150018,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "15:15",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150019,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "15:45",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150020,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "16:15",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150021,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "16:45",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150022,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "17:15",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150023,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "17:45",
+                            "orden": 22,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150024,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "18:15",
+                            "orden": 23,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150025,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "18:45",
+                            "orden": 24,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150026,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "19:15",
+                            "orden": 25,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150027,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "19:45",
+                            "orden": 26,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150028,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "20:15",
+                            "orden": 27,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150029,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "20:45",
+                            "orden": 28,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150030,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "21:15",
+                            "orden": 29,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150031,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "ida",
+                            "hora": "21:45",
+                            "orden": 30,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150032,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "07:00",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150033,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "07:30",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150034,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "08:00",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150035,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "08:30",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150036,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "09:00",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150037,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "09:30",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150038,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "10:00",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150039,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "10:30",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150040,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "11:00",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150041,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "11:30",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150042,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "12:00",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150043,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "12:30",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150044,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "13:00",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150045,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "13:30",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150046,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "14:00",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150047,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "14:30",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150048,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "15:00",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150049,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "15:30",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150050,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "16:00",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150051,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "16:30",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150052,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "17:00",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150053,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "17:30",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150054,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "18:00",
+                            "orden": 22,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150055,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "18:30",
+                            "orden": 23,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150056,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "19:00",
+                            "orden": 24,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150057,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "19:30",
+                            "orden": 25,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150058,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "20:00",
+                            "orden": 26,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150059,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "20:30",
+                            "orden": 27,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150060,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "21:00",
+                            "orden": 28,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150061,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "21:30",
+                            "orden": 29,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150062,
+                            "lineaId": 30001,
+                            "tipoDia": "laborable",
+                            "sentido": "vuelta",
+                            "hora": "22:00",
+                            "orden": 30,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150063,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "06:40",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150064,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "07:20",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150065,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "08:00",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150066,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "08:40",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150067,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "09:20",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150068,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "10:00",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150069,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "10:40",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150070,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "11:20",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150071,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "12:00",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150072,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "12:40",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150073,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "13:20",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150074,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "14:00",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150075,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "14:40",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150076,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "15:20",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150077,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "16:00",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150078,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "16:40",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150079,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "17:20",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150080,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "18:00",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150081,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "18:40",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150082,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "19:20",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150083,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "20:00",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150084,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "20:40",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150085,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "21:20",
+                            "orden": 22,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150086,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "ida",
+                            "hora": "22:00",
+                            "orden": 23,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150087,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "06:40",
+                            "orden": 0,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150088,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "07:20",
+                            "orden": 1,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150089,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "08:00",
+                            "orden": 2,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150090,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "08:40",
+                            "orden": 3,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150091,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "09:20",
+                            "orden": 4,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150092,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "10:00",
+                            "orden": 5,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150093,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "10:40",
+                            "orden": 6,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150094,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "11:20",
+                            "orden": 7,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150095,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "12:00",
+                            "orden": 8,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150096,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "12:40",
+                            "orden": 9,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150097,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "13:20",
+                            "orden": 10,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150098,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "14:00",
+                            "orden": 11,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150099,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "14:40",
+                            "orden": 12,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150100,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "15:20",
+                            "orden": 13,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150101,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "16:00",
+                            "orden": 14,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150102,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "16:40",
+                            "orden": 15,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150103,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "17:20",
+                            "orden": 16,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150104,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "18:00",
+                            "orden": 17,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150105,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "18:40",
+                            "orden": 18,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150106,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "19:20",
+                            "orden": 19,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150107,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "20:00",
+                            "orden": 20,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150108,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "20:40",
+                            "orden": 21,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150109,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "21:20",
+                            "orden": 22,
+                            "etiquetas": []
+                        },
+                        {
+                            "id": 150110,
+                            "lineaId": 30001,
+                            "tipoDia": "sabado",
+                            "sentido": "vuelta",
+                            "hora": "22:00",
+                            "orden": 23,
+                            "etiquetas": []
+                        }
+                    ],
+                    "etiquetasHorario": [],
+                    "tiposDia": [
+                        {
+                            "id": 2,
+                            "lineaId": 30001,
+                            "codigo": "laborable",
+                            "nombre": "Laborables",
+                            "diasSemana": [
+                                1,
+                                2,
+                                3,
+                                4,
+                                5
+                            ],
+                            "orden": 0,
+                            "createdAt": "2026-10-06T09:51:18.000Z",
+                            "updatedAt": "2026-10-06T09:51:18.000Z"
+                        },
+                        {
+                            "id": 20,
+                            "lineaId": 30001,
+                            "codigo": "sabado",
+                            "nombre": "Sábados",
+                            "diasSemana": [
+                                6
+                            ],
+                            "orden": 1,
+                            "createdAt": "2026-10-06T09:51:18.000Z",
+                            "updatedAt": "2026-10-06T09:51:18.000Z"
+                        },
+                        {
+                            "id": 38,
+                            "lineaId": 30001,
+                            "codigo": "domingo_festivo",
+                            "nombre": "Domingos y festivos",
+                            "diasSemana": [
+                                0
+                            ],
+                            "orden": 2,
+                            "createdAt": "2026-10-06T09:51:18.000Z",
+                            "updatedAt": "2026-10-06T09:51:18.000Z"
+                        }
+                    ],
+                    "paradas": [
+                        {
+                            "id": 90001,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "6º INSTITUTO",
+                            "orden": 0,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90002,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RUA DO VINTEUN",
+                            "orden": 1,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90003,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "AVDA. SANTIAGO - CRUZ OIRA",
+                            "orden": 2,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90004,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "AVDA. SANTIAGO Nº 83",
+                            "orden": 3,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90005,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "AVDA. SANTIAGO Nº 53",
+                            "orden": 4,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90006,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "PRAZA DA MARINA",
+                            "orden": 5,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90007,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "I.E.S 12 DE OUTUBRO (VICENTE RISCO)",
+                            "orden": 6,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90008,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "VICENTE RISCO (ROTONDA AV. MARIN)",
+                            "orden": 7,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90009,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "PONTE NOVA (CURROS ENRIQUEZ)",
+                            "orden": 8,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90010,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "CURROS ENRIQUEZ",
+                            "orden": 9,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90011,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "XOAN XXIII (ABANCA)",
+                            "orden": 10,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90012,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "PROGRESO",
+                            "orden": 11,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90013,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "ALAMEDA",
+                            "orden": 12,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90014,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "XARDIN DO POSIO",
+                            "orden": 13,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90015,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RUA DA CORUÑA",
+                            "orden": 14,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90016,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RAMON PUGA Nº 14",
+                            "orden": 15,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90017,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RESIDENCIA",
+                            "orden": 16,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90018,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RAMON PUGA Nº 86",
+                            "orden": 17,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90019,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "CARLOS VELO",
+                            "orden": 18,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90020,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "RUA ANTONIO ROMAN",
+                            "orden": 19,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90021,
+                            "lineaId": 30001,
+                            "sentido": "ida",
+                            "nombreParada": "GARDERIA BERROCAS",
+                            "orden": 20,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90022,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "GARDERIA BERROCAS",
+                            "orden": 0,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90023,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "CARLOS VELO",
+                            "orden": 1,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90024,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "RAMON PUGA Nº 87",
+                            "orden": 2,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90025,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "RESIDENCIA",
+                            "orden": 3,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90026,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "JOSE CORNIDE",
+                            "orden": 4,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90027,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "NOSA SRA. DA SAINZA",
+                            "orden": 5,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90028,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "RUA DA CORUÑA",
+                            "orden": 6,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90029,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "XARDIN DO POSIO",
+                            "orden": 7,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90030,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "ALAMEDA",
+                            "orden": 8,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90031,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "XOAN XXIII Nº 7",
+                            "orden": 9,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 210001,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "PARQUE SAN LAZARO",
+                            "orden": 10,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90032,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "CURROS ENRIQUEZ",
+                            "orden": 11,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90033,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "VICENTE RISCO",
+                            "orden": 12,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90034,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "PARQUE DA PONTE",
+                            "orden": 13,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90035,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "PRAZA MARINA",
+                            "orden": 14,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90036,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "AVDA. SANTIAGO Nº 40",
+                            "orden": 15,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90037,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "AVDA. SANTIAGO Nº 90",
+                            "orden": 16,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90038,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "AVDA. SANTIAGO CRUZ. OIRA",
+                            "orden": 17,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90039,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "RUA DO VINTEUN",
+                            "orden": 18,
+                            "correspondencia": null
+                        },
+                        {
+                            "id": 90040,
+                            "lineaId": 30001,
+                            "sentido": "vuelta",
+                            "nombreParada": "6º INSTITUTO",
+                            "orden": 19,
+                            "correspondencia": null
+                        }
+                    ],
+                    "horariosParada": [],
+                    "avisos": []
+                },
+                "meta": {
+                    "values": {
+                        "explotacion.createdAt": [
+                            "Date"
+                        ],
+                        "explotacion.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.0.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.0.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.1.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.1.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.2.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.2.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.3.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.3.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.4.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.4.updatedAt": [
+                            "Date"
+                        ],
+                        "navegacion.5.createdAt": [
+                            "Date"
+                        ],
+                        "navegacion.5.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.0.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.0.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.1.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.1.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.2.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.2.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.3.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.3.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.4.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.4.updatedAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.5.createdAt": [
+                            "Date"
+                        ],
+                        "footerEnlaces.5.updatedAt": [
+                            "Date"
+                        ],
+                        "linea.createdAt": [
+                            "Date"
+                        ],
+                        "linea.updatedAt": [
+                            "Date"
+                        ],
+                        "tiposDia.0.createdAt": [
+                            "Date"
+                        ],
+                        "tiposDia.0.updatedAt": [
+                            "Date"
+                        ],
+                        "tiposDia.1.createdAt": [
+                            "Date"
+                        ],
+                        "tiposDia.1.updatedAt": [
+                            "Date"
+                        ],
+                        "tiposDia.2.createdAt": [
+                            "Date"
+                        ],
+                        "tiposDia.2.updatedAt": [
+                            "Date"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+]

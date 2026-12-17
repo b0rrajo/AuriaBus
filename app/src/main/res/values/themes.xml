@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de la ventana; los colores de la interfaz los pone Compose (ui/theme). -->
+    <style name="Theme.AuriaBus" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_teal</item>
+    </style>
+
+    <!-- Pantalla de arranque: símbolo blanco y ámbar sobre el verde azulado de marca. -->
+    <style name="Theme.AuriaBus.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_teal</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.AuriaBus</item>
+    </style>
+</resources>

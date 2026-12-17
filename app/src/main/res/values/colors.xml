@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta AuriaBus, medida del logo. -->
+    <color name="brand_teal">#035F72</color>
+    <color name="brand_amber">#EB9B02</color>
+    <color name="brand_water">#7CA8B2</color>
+    <color name="brand_white">#FFFFFF</color>
+    <color name="ic_launcher_background">#035F72</color>
+</resources>

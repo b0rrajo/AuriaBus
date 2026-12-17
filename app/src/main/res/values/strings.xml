@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AuriaBus</string>
+
+    <string name="tab_map">Mapa</string>
+    <string name="tab_lines">Líneas</string>
+    <string name="tab_favorites">Favoritas</string>
+
+    <string name="back">Atrás</string>
+    <string name="close">Cerrar</string>
+    <string name="data_settings">Datos</string>
+
+    <string name="source_live">En vivo</string>
+    <string name="source_schedule">Horario</string>
+    <string name="source_estimated">Estimado</string>
+
+    <string name="line_n">Línea %1$s</string>
+    <string name="lines_title">Líneas</string>
+    <string name="direction_n">Sentido %1$d</string>
+    <string name="bus_on_the_way">Bus en camino</string>
+    <string name="bus_at_stop">Bus en la parada</string>
+    <string name="line_no_stops">Esta línea no tiene paradas en los datos importados.</string>
+
+    <string name="stop_code">Parada %1$s</string>
+    <string name="add_favorite">Añadir a favoritas</string>
+    <string name="remove_favorite">Quitar de favoritas</string>
+    <string name="no_arrivals">No hay buses previstos en los próximos 90 minutos.</string>
+    <string name="updated_ago">Actualizado hace %1$d s</string>
+    <string name="schedule_note">«Horario» es la salida oficial desde la cabecera. «Estimado» lo calcula AuriaBus a partir de ella, porque Avanza no publica la hora de paso por cada parada; puede desviarse varios minutos.</string>
+    <string name="calendar_expired">Los datos descargados solo cubren hasta el %1$s. Conéctate a internet y actualízalos desde Datos.</string>
+
+    <string name="favorites_title">Paradas favoritas</string>
+    <string name="favorites_empty">Aún no tienes paradas favoritas. Abre una parada y toca la estrella.</string>
+    <string name="no_buses_soon">Sin buses próximos</string>
+
+    <string name="map_zoom_hint">Acerca el mapa para ver las paradas</string>
+    <string name="map_all_lines">Todas</string>
+    <string name="map_see_arrivals">Ver llegadas</string>
+    <string name="map_my_location">Mi ubicación</string>
+    <string name="map_schedule_positions">Posición de los buses estimada</string>
+    <string name="map_no_positions">No se ha podido situar ninguna parada en el mapa. Consulta las llegadas desde Líneas.</string>
+    <string name="map_attribution">© OpenStreetMap</string>
+
+    <string name="data_title">Datos de la red</string>
+    <string name="data_intro">AuriaBus descarga las líneas, paradas y horarios de la web oficial de Avanza Ourense y los renueva sola cada día. No hace falta importar nada.</string>
+    <string name="data_downloading_list">Descargando la lista de líneas…</string>
+    <string name="data_downloading">Descargando líneas: %1$d de %2$d…</string>
+    <string name="data_done">Actualizado: %1$d líneas, %2$d paradas y %3$d salidas.</string>
+    <string name="data_failed_network">No hay conexión con Avanza. Comprueba internet y vuelve a intentarlo.</string>
+    <string name="data_failed_format">Avanza ha respondido algo que AuriaBus no entiende; puede que haya cambiado su web. Se mantienen los datos anteriores.</string>
+    <string name="data_update_now">Actualizar ahora</string>
+    <string name="data_current">%1$d líneas · %2$d paradas (%3$d situadas en el mapa)</string>
+    <string name="data_last_sync">Última actualización: %1$s</string>
+    <string name="data_none">Todavía no se ha descargado la red.</string>
+    <string name="data_sources_title">De dónde sale cada dato</string>
+    <string name="data_source_avanza">Líneas, paradas y salidas de cabecera: web oficial de Avanza Ourense.</string>
+    <string name="data_source_osm">Posición de las paradas: OpenStreetMap, casando por nombre. Las que no aparecen no se ven en el mapa.</string>
+    <string name="data_source_estimate">Hora de paso por paradas intermedias y posición de los buses: estimación de AuriaBus (Avanza no las publica). Puede desviarse varios minutos.</string>
+</resources>
