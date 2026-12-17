@@ -37,6 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -87,7 +89,7 @@ private const val OURENSE_LAT = 42.3358
 private const val OURENSE_LON = -7.8639
 private const val START_ZOOM = 14.5
 /** Por debajo de este zoom no se pintan paradas (serían cientos de puntos amontonados). */
-private const val STOPS_MIN_ZOOM = 15.0
+private const val STOPS_MIN_ZOOM = 13.5
 private const val MAX_STOP_MARKERS = 300
 
 data class Camera(val lat: Double, val lon: Double, val zoom: Double)
@@ -139,8 +141,19 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
             zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
-            setMinZoomLevel(11.0)
+            // osmdroid pinta fuera de su rectángulo mientras se arrastra: recortarlo a sus bordes
+            // para que no tape la barra superior ni los filtros.
+            clipToOutline = true
+            // Teselas al tamaño de la pantalla: sin esto los rótulos salen diminutos en móviles de alta densidad.
+            isTilesScaledToDpi = true
+            // El mapa no se repite ni deja irse lejos de Ourense: fuera de aquí no hay nada que ver.
+            setHorizontalMapRepetitionEnabled(false)
+            setVerticalMapRepetitionEnabled(false)
+            setScrollableAreaLimitDouble(BoundingBox(42.47, -7.65, 42.20, -8.08))
+            setMinZoomLevel(12.0)
             setMaxZoomLevel(19.0)
+            // Mientras se arrastra el mapa, que ningún contenedor de la pantalla le quite el gesto.
+            setOnTouchListener { v, _ -> v.parent?.requestDisallowInterceptTouchEvent(true); false }
             controller.setZoom(vm.camera.zoom)
             controller.setCenter(GeoPoint(vm.camera.lat, vm.camera.lon))
             addMapListener(object : MapListener {
@@ -188,7 +201,7 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
 
     // Tras mover o hacer zoom, esperar a que el mapa se pare antes de recalcular qué paradas se ven.
     LaunchedEffect(Unit) {
-        moves.debounce(200).collect {
+        moves.debounce(350).collect {
             zoom = mapView.zoomLevelDouble
             bounds = mapView.boundingBox
         }
@@ -205,19 +218,14 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
     }
     val lineColorHex = lines.firstOrNull { it.name == selectedLine }?.color
 
-    LaunchedEffect(visibleStops, vehicles, patterns, selectedStop, lineColorHex) {
-        layers.render(
-            shapes = patterns.map { it.shape },
-            shapeColorHex = lineColorHex,
-            stops = visibleStops,
-            selectedStopId = selectedStop?.id,
-            vehicles = vehicles,
-            onStopClick = { selectedStop = it },
-        )
-    }
+    // Cada capa se actualiza por separado: mover el mapa solo toca las paradas, nunca los buses ni el trazado.
+    LaunchedEffect(patterns, lineColorHex) { layers.setShapes(patterns.map { it.shape }, lineColorHex) }
+    LaunchedEffect(visibleStops, selectedStop) { layers.setStops(visibleStops, selectedStop?.id) { selectedStop = it } }
+    LaunchedEffect(vehicles) { layers.setVehicles(vehicles) }
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
+            modifier = Modifier.zIndex(2f),
             title = { BrandTitle() },
             actions = {
                 IconButton(onClick = onOpenData) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.data_settings)) }
@@ -225,7 +233,7 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
             colors = brandTopBarColors(),
         )
         Row(
-            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+            modifier = Modifier.zIndex(2f).fillMaxWidth().background(MaterialTheme.colorScheme.surface)
                 .horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -253,8 +261,8 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 16.dp, vertical = 10.dp),
             )
         }
-        Box(Modifier.fillMaxSize()) {
-            AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize())
+        Box(Modifier.fillMaxSize().clipToBounds()) {
+            AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize().clipToBounds())
 
             if (selectedLine == null && zoom < STOPS_MIN_ZOOM) {
                 Text(
@@ -267,27 +275,27 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
                 )
             }
 
-            // Los buses del mapa son una estimación mientras no haya fuente en vivo: decirlo.
-            if (vehicles.any { it.source == DataSource.ESTIMATED }) {
+            Column(Modifier.align(Alignment.BottomStart).padding(6.dp)) {
+                // Los buses del mapa son una estimación mientras no haya fuente en vivo: decirlo.
+                if (vehicles.any { it.source == DataSource.ESTIMATED }) {
+                    Text(
+                        stringResource(R.string.map_schedule_positions),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f), RoundedCornerShape(50))
+                            .padding(horizontal = 10.dp, vertical = 3.dp),
+                    )
+                } else if (vehicles.isNotEmpty()) {
+                    SourceTag(DataSource.LIVE, Modifier.padding(bottom = 4.dp))
+                }
                 Text(
-                    stringResource(R.string.map_schedule_positions),
+                    stringResource(R.string.map_attribution),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f), RoundedCornerShape(50))
-                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                    color = Color(0xFF0F2227),
+                    modifier = Modifier.background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
                 )
-            } else if (vehicles.isNotEmpty()) {
-                SourceTag(DataSource.LIVE, Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp))
             }
-
-            Text(
-                stringResource(R.string.map_attribution),
-                style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFF0F2227),
-                modifier = Modifier.align(Alignment.BottomStart).padding(6.dp)
-                    .background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
-            )
 
             Column(Modifier.align(Alignment.BottomEnd).padding(12.dp), horizontalAlignment = Alignment.End) {
                 SmallFloatingActionButton(

@@ -13,6 +13,7 @@ import gal.auriabus.core.LatLon
 import gal.auriabus.core.Vehicle
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.FolderOverlay
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
 
@@ -29,66 +30,98 @@ private fun parseColor(hex: String?): Int = try {
 private fun isLight(color: Int): Boolean =
     (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) > 150
 
-/** Dibuja y mantiene las capas del mapa: trazado de línea, paradas y buses. */
+/**
+ * Dibuja y mantiene las capas del mapa: trazado de línea, paradas y buses.
+ * Cada capa se actualiza por diferencias (solo se añade lo nuevo y se quita lo que sobra):
+ * rehacer todos los marcadores en cada movimiento del mapa lo hace parpadear y dar saltos.
+ */
 class MapLayers(private val map: MapView) {
     private val res: Resources = map.resources
     private val density = res.displayMetrics.density
-    private val shapeLines = ArrayList<Polyline>()
-    private val stopMarkers = ArrayList<Marker>()
-    private val busMarkers = ArrayList<Marker>()
+    // Orden de pintado: trazado debajo, paradas en medio, buses encima.
+    private val shapeLayer = FolderOverlay()
+    private val stopLayer = FolderOverlay()
+    private val busLayer = FolderOverlay()
+    private val stopMarkers = HashMap<String, Marker>()
+    private val busMarkers = HashMap<String, Marker>()
+    private var shapesKey: Any? = null
+    private var selectedStopId: String? = null
     private val busIcons = HashMap<String, Drawable>()
     private val stopIcon: Drawable by lazy { stopDrawable(selected = false) }
     private val selectedStopIcon: Drawable by lazy { stopDrawable(selected = true) }
 
-    fun render(
-        shapes: List<List<LatLon>>,
-        shapeColorHex: String?,
-        stops: List<StopEntity>,
-        selectedStopId: String?,
-        vehicles: List<Vehicle>,
-        onStopClick: (StopEntity) -> Unit,
-    ) {
-        map.overlays.removeAll(shapeLines.toSet())
-        map.overlays.removeAll(stopMarkers.toSet())
-        map.overlays.removeAll(busMarkers.toSet())
-        shapeLines.clear(); stopMarkers.clear(); busMarkers.clear()
+    init {
+        map.overlays.add(shapeLayer)
+        map.overlays.add(stopLayer)
+        map.overlays.add(busLayer)
+    }
 
+    fun setShapes(shapes: List<List<LatLon>>, colorHex: String?) {
+        val key = shapes to colorHex
+        if (key == shapesKey) return
+        shapesKey = key
+        shapeLayer.items.toList().forEach { shapeLayer.remove(it) }
         for (shape in shapes) {
             if (shape.size < 2) continue
-            shapeLines += Polyline().apply {
+            shapeLayer.add(Polyline().apply {
                 setPoints(shape.map { GeoPoint(it.lat, it.lon) })
-                outlinePaint.color = parseColor(shapeColorHex)
+                outlinePaint.color = parseColor(colorHex)
                 outlinePaint.strokeWidth = 5 * density
                 outlinePaint.strokeCap = Paint.Cap.ROUND
-            }
+            })
         }
+        map.invalidate()
+    }
+
+    fun setStops(stops: List<StopEntity>, selectedId: String?, onStopClick: (StopEntity) -> Unit) {
+        val wanted = HashSet<String>()
         for (stop in stops) {
             val lat = stop.lat ?: continue
             val lon = stop.lon ?: continue
-            stopMarkers += Marker(map).apply {
+            wanted.add(stop.id)
+            if (stop.id in stopMarkers) continue
+            val marker = Marker(map).apply {
                 position = GeoPoint(lat, lon)
-                icon = if (stop.id == selectedStopId) selectedStopIcon else stopIcon
+                icon = stopIcon
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                 title = stop.name
                 // Devolver true evita el globo de información por defecto.
                 setOnMarkerClickListener { _, _ -> onStopClick(stop); true }
             }
+            stopMarkers[stop.id] = marker
+            stopLayer.add(marker)
         }
+        stopMarkers.keys.filter { it !in wanted }.forEach { id -> stopMarkers.remove(id)?.let { stopLayer.remove(it) } }
+        if (selectedId != selectedStopId) {
+            stopMarkers[selectedStopId]?.icon = stopIcon
+            selectedStopId = selectedId
+        }
+        stopMarkers[selectedId]?.icon = selectedStopIcon
+        map.invalidate()
+    }
+
+    fun setVehicles(vehicles: List<Vehicle>) {
+        val wanted = HashSet<String>()
         for (v in vehicles) {
             val lat = v.lat ?: continue
             val lon = v.lon ?: continue
-            busMarkers += Marker(map).apply {
+            wanted.add(v.id)
+            val existing = busMarkers[v.id]
+            if (existing != null) {
+                existing.position = GeoPoint(lat, lon)   // el mismo bus solo se mueve
+                continue
+            }
+            val marker = Marker(map).apply {
                 position = GeoPoint(lat, lon)
                 icon = busIcons.getOrPut("${v.lineName}|${v.lineColor}") { busDrawable(v.lineName, parseColor(v.lineColor)) }
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                 title = "${v.lineName} → ${v.headsign}"
                 setOnMarkerClickListener { _, _ -> true }
             }
+            busMarkers[v.id] = marker
+            busLayer.add(marker)
         }
-        // Orden de pintado: trazado debajo, paradas en medio, buses encima.
-        map.overlays.addAll(shapeLines)
-        map.overlays.addAll(stopMarkers)
-        map.overlays.addAll(busMarkers)
+        busMarkers.keys.filter { it !in wanted }.forEach { id -> busMarkers.remove(id)?.let { busLayer.remove(it) } }
         map.invalidate()
     }
 
