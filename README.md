@@ -27,40 +27,6 @@ no cuándo pasa por cada una ni dónde están. Por eso:
   (sí en las listas). Si quedan entre dos paradas situadas, se colocan entre ellas.
 - Festivos: lista fija de nacionales, gallegos y los dos locales (Entroido y San Martiño);
   no recoge traslados ni cambios anuales.
-
-No se han usado datos de Moovit ni de Google Maps: son propietarios y sus condiciones no
-permiten extraerlos.
-
-## Abrir y compilar
-
-1. Abre la carpeta del proyecto en Android Studio (Ladybug 2024.2 o posterior).
-2. Deja que sincronice Gradle (descarga Gradle 8.11.1 y las dependencias).
-3. Ejecuta el módulo `app` en un móvil o emulador con Android 8.0 (API 26) o superior,
-   con internet la primera vez.
-
-Este proyecto se escribió en un entorno sin Android SDK y sin acceso a la web de Avanza
-desde la línea de comandos: el módulo `app` **no se ha compilado ni ejecutado todavía**.
-La lectura de las respuestas de Avanza sí está probada con una respuesta real (línea 1).
-
-## Estructura
-
-```
-core/   Kotlin puro, sin Android. Tiene tests.
-  avanza/     cliente de la web de Avanza, festivos y generación de la red
-  osm/        paradas de OpenStreetMap y casado por nombre
-  json/       lector de JSON mínimo
-  schedule/   calendario de servicios y motor de horario (llegadas, posición de buses)
-  realtime/   RealtimeSource: el contrato de la fuente en vivo
-  TransitRepository.kt   pregunta al tiempo real y, si no hay, al horario
-app/    Android
-  data/       Room, sincronización (NetworkSync), favoritas
-  ui/         pantallas (mapa, líneas, parada, favoritas, datos) y tema de marca
-brand/  logo original, símbolo, icono y hoja de marca (AuriaBus-marca.html)
-tools/  make_brand.py regenera los iconos a partir de brand/logo-original.png
-```
-
-Tests de la lógica: `./gradlew :core:test`.
-
 ## Si Avanza cambia su web
 
 Todo lo que depende de ella está en `core/.../avanza/AvanzaApi.kt` (dos direcciones y los
@@ -77,11 +43,6 @@ entiende», abre la web con F12 → Network → Fetch/XHR y compara con ese fich
 
 Los identificadores de parada de la app son el nombre normalizado (`stopKey`); tu clase
 tendrá que traducir los del servidor.
-
-## Marca
-
-Colores medidos del logo: verde `#035F72`, ámbar `#EB9B02`, agua `#7CA8B2`.
-Detalles de uso en `brand/AuriaBus-marca.html`.
 
 ## Licencias y avisos
 
