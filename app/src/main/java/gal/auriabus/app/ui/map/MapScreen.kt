@@ -61,6 +61,7 @@ import gal.auriabus.app.ui.components.brandTopBarColors
 import gal.auriabus.app.ui.components.SourceTag
 import gal.auriabus.app.ui.stop.DATE_FORMAT
 import gal.auriabus.core.DataSource
+import gal.auriabus.core.LatLon
 import gal.auriabus.core.Vehicle
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -94,6 +95,9 @@ private const val MAX_STOP_MARKERS = 300
 
 data class Camera(val lat: Double, val lon: Double, val zoom: Double)
 
+/** Trazado de una línea listo para pintar en el mapa. */
+data class MapRoute(val colorHex: String?, val points: List<LatLon>)
+
 class MapViewModel(private val c: AppContainer) : ViewModel() {
     val lines = c.lines.lines.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val stops = c.lines.stops.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -108,6 +112,17 @@ class MapViewModel(private val c: AppContainer) : ViewModel() {
     @OptIn(ExperimentalCoroutinesApi::class)
     val patterns: StateFlow<List<LinePattern>> = selectedLine
         .mapLatest { line -> if (line == null) emptyList() else c.lines.directions(line).map { c.lines.pattern(line, it.id) } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Trazados a pintar: el de la línea filtrada, o el de todas si no hay filtro, cada una con su color. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val routes: StateFlow<List<MapRoute>> = combine(c.lines.lines, selectedLine) { all, sel -> all to sel }
+        .mapLatest { (all, sel) ->
+            val wanted = if (sel == null) all else all.filter { it.name == sel }
+            wanted.flatMap { line ->
+                c.lines.directions(line.name).map { d -> MapRoute(line.color, c.lines.pattern(line.name, d.id).shape) }
+            }
+        }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** Fecha en que caducó el calendario importado; null si sigue vigente. */
@@ -127,6 +142,7 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
     val vehicles by vm.vehicles.collectAsStateWithLifecycle()
     val selectedLine by vm.selectedLine.collectAsStateWithLifecycle()
     val patterns by vm.patterns.collectAsStateWithLifecycle()
+    val routes by vm.routes.collectAsStateWithLifecycle()
     val expiredSince by vm.expiredSince.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
@@ -216,10 +232,8 @@ fun MapScreen(onOpenStop: (String) -> Unit, onOpenData: () -> Unit) {
             else -> stops.filter { s -> s.lat != null && s.lon != null && box.contains(s.lat, s.lon) }.take(MAX_STOP_MARKERS)
         }
     }
-    val lineColorHex = lines.firstOrNull { it.name == selectedLine }?.color
-
     // Cada capa se actualiza por separado: mover el mapa solo toca las paradas, nunca los buses ni el trazado.
-    LaunchedEffect(patterns, lineColorHex) { layers.setShapes(patterns.map { it.shape }, lineColorHex) }
+    LaunchedEffect(routes, selectedLine) { layers.setRoutes(routes, bold = selectedLine != null) }
     LaunchedEffect(visibleStops, selectedStop) { layers.setStops(visibleStops, selectedStop?.id) { selectedStop = it } }
     LaunchedEffect(vehicles) { layers.setVehicles(vehicles) }
 

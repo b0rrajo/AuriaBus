@@ -11,7 +11,10 @@ import kotlinx.coroutines.flow.map
 /** Un sentido de una línea, con el letrero más habitual de sus viajes. */
 data class Direction(val id: Int, val headsign: String)
 
-/** Recorrido tipo de una línea en un sentido: paradas en orden y trazado (vacío si el feed no lo trae). */
+/**
+ * Recorrido tipo de una línea en un sentido: paradas en orden y trazado para el mapa.
+ * Avanza no publica el trazado real, así que [shape] une las paradas situadas con rectas.
+ */
 data class LinePattern(val directionId: Int, val stops: List<StopEntity>, val shape: List<LatLon>)
 
 class LinesRepository(private val dao: LinesDao) {
@@ -41,7 +44,10 @@ class LinesRepository(private val dao: LinesDao) {
 
     suspend fun pattern(line: String, directionId: Int): LinePattern {
         val tripId = dao.longestTrip(line, directionId) ?: return LinePattern(directionId, emptyList(), emptyList())
+        val stops = dao.stopsOfTrip(tripId)
+        // Trazado oficial si algún día lo hay; si no, las paradas situadas unidas en orden.
         val shape = dao.shapeIdOf(tripId)?.let { id -> dao.shape(id).map { LatLon(it.lat, it.lon) } }.orEmpty()
-        return LinePattern(directionId, dao.stopsOfTrip(tripId), shape)
+            .ifEmpty { stops.mapNotNull { s -> s.lat?.let { lat -> s.lon?.let { lon -> LatLon(lat, lon) } } } }
+        return LinePattern(directionId, stops, shape)
     }
 }

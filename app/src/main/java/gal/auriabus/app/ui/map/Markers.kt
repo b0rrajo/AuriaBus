@@ -9,7 +9,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import gal.auriabus.app.data.db.StopEntity
-import gal.auriabus.core.LatLon
 import gal.auriabus.core.Vehicle
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
@@ -56,18 +55,25 @@ class MapLayers(private val map: MapView) {
         map.overlays.add(busLayer)
     }
 
-    fun setShapes(shapes: List<List<LatLon>>, colorHex: String?) {
-        val key = shapes to colorHex
+    /**
+     * Trazados de línea, cada uno con su color. [bold] = hay una línea filtrada: trazo más grueso
+     * y opaco; con todas a la vez se pinta más fino y translucido para que no tapen el mapa.
+     */
+    fun setRoutes(routes: List<MapRoute>, bold: Boolean) {
+        val key = routes to bold
         if (key == shapesKey) return
         shapesKey = key
         shapeLayer.items.toList().forEach { shapeLayer.remove(it) }
-        for (shape in shapes) {
-            if (shape.size < 2) continue
+        for (route in routes) {
+            if (route.points.size < 2) continue
             shapeLayer.add(Polyline().apply {
-                setPoints(shape.map { GeoPoint(it.lat, it.lon) })
-                outlinePaint.color = parseColor(colorHex)
-                outlinePaint.strokeWidth = 5 * density
+                setPoints(route.points.map { GeoPoint(it.lat, it.lon) })
+                outlinePaint.color = parseColor(route.colorHex).let { if (bold) it else it and 0x00FFFFFF or (0xB4 shl 24) }
+                outlinePaint.strokeWidth = (if (bold) 5f else 3.5f) * density
                 outlinePaint.strokeCap = Paint.Cap.ROUND
+                outlinePaint.strokeJoin = Paint.Join.ROUND
+                // Que tocar un trazado no bloquee el toque a paradas o al mapa.
+                setOnClickListener { _, _, _ -> false }
             })
         }
         map.invalidate()
