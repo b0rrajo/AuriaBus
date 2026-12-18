@@ -39,8 +39,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.Callable
@@ -146,20 +144,6 @@ class NetworkSync(
         // Si la descarga salió vacía, deshacer para no borrar los datos buenos que hubiera.
         if (summary.trips == 0) throw AvanzaException("sin horarios")
         return summary
-    }
-
-    private fun httpGet(url: String): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 15_000
-            c.readTimeout = 40_000
-            c.setRequestProperty("User-Agent", "AuriaBus/0.2 (Android; gal.auriabus.app)")
-            c.setRequestProperty("Accept", "application/json")
-            if (c.responseCode !in 200..299) throw IOException("HTTP ${c.responseCode}")
-            return c.inputStream.bufferedReader().use { it.readText() }
-        } finally {
-            c.disconnect()
-        }
     }
 
     /** Acumula filas y las inserta por lotes. */

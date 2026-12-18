@@ -3,6 +3,6 @@ build/
 local.properties
 .idea/
 *.iml
-.superpowers/
+docs/
 captures/
 .kotlin/

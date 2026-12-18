@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ourense.avanzagrupo.com no envía el certificado intermedio de su cadena TLS (Sectigo OV R36).
+  Los navegadores de escritorio lo descargan solos (AIA), pero Android no, y la conexión falla con
+  «Trust anchor for certification path not found». Se incluye ese intermedio como ancla de confianza
+  adicional solo para ese dominio, junto a las del sistema. Caduca en 2036.
+-->
+<network-security-config>
+    <domain-config>
+        <domain includeSubdomains="true">avanzagrupo.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/sectigo_ov_r36" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

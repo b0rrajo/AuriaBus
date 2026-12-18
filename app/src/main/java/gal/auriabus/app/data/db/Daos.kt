@@ -13,6 +13,7 @@ data class TripStopDb(val stopId: String, val arrival: Int, val departure: Int, 
 data class PointDb(val lat: Double, val lon: Double)
 data class LineDb(val name: String, val longName: String, val color: String?, val textColor: String?)
 data class HeadsignDb(val directionId: Int, val headsign: String, val n: Int)
+data class NoticeRowDb(val id: String, val title: String, val body: String, val hasImages: Boolean, val read: Boolean, val firstSeen: Long)
 
 /** Operaciones de sincronización. Son bloqueantes: se llaman dentro de una transacción en un hilo de E/S. */
 @Dao
@@ -126,4 +127,19 @@ interface LinesDao {
     @Query("SELECT COUNT(*) FROM stops") fun stopCount(): Flow<Int>
     @Query("SELECT COUNT(*) FROM stops WHERE lat IS NOT NULL AND approximate = 0") fun locatedStopCount(): Flow<Int>
     @Query("SELECT COUNT(DISTINCT shortName) FROM routes WHERE id IN (SELECT routeId FROM trips)") fun lineCount(): Flow<Int>
+}
+
+/** Consultas de avisos. Al listar no se traen las imágenes: pesan y solo hacen falta al abrir uno. */
+@Dao
+interface NoticesDao {
+    @Query("SELECT id, title, body, (LENGTH(images) > 0) AS hasImages, read, firstSeen FROM notices ORDER BY position")
+    fun notices(): Flow<List<NoticeRowDb>>
+
+    @Query("SELECT COUNT(*) FROM notices WHERE read = 0") fun unreadCount(): Flow<Int>
+    @Query("SELECT images FROM notices WHERE id = :id") suspend fun images(id: String): String?
+    @Query("SELECT * FROM notices") suspend fun all(): List<NoticeEntity>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(list: List<NoticeEntity>)
+    @Query("DELETE FROM notices WHERE id NOT IN (:keep)") suspend fun deleteOthers(keep: List<String>)
+    @Query("UPDATE notices SET read = 1 WHERE id = :id") suspend fun markRead(id: String)
+    @Query("UPDATE notices SET read = 1") suspend fun markAllRead()
 }

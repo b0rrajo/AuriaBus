@@ -6,6 +6,7 @@ import androidx.room.Room
 import gal.auriabus.app.data.FavoritesStore
 import gal.auriabus.app.data.NetworkSync
 import gal.auriabus.app.data.LinesRepository
+import gal.auriabus.app.data.NoticesRepository
 import gal.auriabus.app.data.RoomScheduleStore
 import gal.auriabus.app.data.db.AppDatabase
 import gal.auriabus.core.TransitRepository
@@ -63,6 +64,9 @@ class AppContainer(context: Context) {
     val lines = LinesRepository(db.linesDao())
     val favorites = FavoritesStore(context)
 
+    /** Avisos de la web de Avanza (cortes de calle, cambios de recorrido…). */
+    val notices = NoticesRepository(context, db.noticesDao())
+
     /** Cambia cada vez que se descargan datos nuevos. */
     private val dataVersion = MutableStateFlow(0)
 
@@ -85,10 +89,20 @@ class AppContainer(context: Context) {
     init {
         // Al arrancar: descargar la red si no hay datos o si tienen más de medio día.
         scope.launch { sync.syncIfStale(hasData = lines.stopCount.first() > 0) }
+        // …y mirar si Avanza ha publicado algún aviso nuevo.
+        scope.launch { notices.refreshIfStale() }
     }
 
     /** Lanza la descarga en el ámbito de la app, para que no se corte al salir de la pantalla. */
     fun syncNow() {
         scope.launch { sync.sync() }
+    }
+
+    fun refreshNoticesNow() {
+        scope.launch { notices.refresh() }
+    }
+
+    fun refreshNoticesIfStale() {
+        scope.launch { notices.refreshIfStale() }
     }
 }

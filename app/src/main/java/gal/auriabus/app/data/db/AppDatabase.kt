@@ -7,12 +7,14 @@ import androidx.room.RoomDatabase
     entities = [
         RouteEntity::class, TripEntity::class, StopEntity::class, StopTimeEntity::class,
         ShapePointEntity::class, CalendarEntity::class, CalendarDateEntity::class, OsmStopEntity::class,
+        NoticeEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun importDao(): ImportDao
     abstract fun scheduleDao(): ScheduleDao
     abstract fun linesDao(): LinesDao
+    abstract fun noticesDao(): NoticesDao
 }

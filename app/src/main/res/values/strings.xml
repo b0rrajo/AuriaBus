@@ -5,6 +5,7 @@
     <string name="tab_map">Mapa</string>
     <string name="tab_lines">Líneas</string>
     <string name="tab_favorites">Favoritas</string>
+    <string name="tab_notices">Avisos</string>
 
     <string name="back">Atrás</string>
     <string name="close">Cerrar</string>
@@ -56,4 +57,20 @@
     <string name="data_source_avanza">Líneas, paradas y salidas de cabecera: web oficial de Avanza Ourense.</string>
     <string name="data_source_osm">Posición de las paradas: OpenStreetMap, casando por nombre. Las que no aparecen no se ven en el mapa.</string>
     <string name="data_source_estimate">Hora de paso por paradas intermedias y posición de los buses: estimación de AuriaBus (Avanza no las publica). Puede desviarse varios minutos.</string>
+
+    <string name="notices_title">Avisos</string>
+    <string name="notices_refresh">Buscar avisos nuevos</string>
+    <string name="notices_checking">Buscando avisos nuevos…</string>
+    <string name="notices_checked">Comprobado: %1$s</string>
+    <plurals name="notices_new">
+        <item quantity="one">Hay 1 aviso nuevo desde la última vez.</item>
+        <item quantity="other">Hay %1$d avisos nuevos desde la última vez.</item>
+    </plurals>
+    <string name="notices_empty">Avanza no tiene ningún aviso publicado ahora mismo.</string>
+    <string name="notices_badge_new">NUEVO</string>
+    <string name="notices_only_image">Este aviso es un cartel; ábrelo para verlo.</string>
+    <string name="notices_mark_all_read">Marcar leídos</string>
+    <string name="notices_open_web">Ver en la web de Avanza</string>
+    <string name="notices_failed_network">No hay conexión con Avanza. Se muestran los últimos avisos descargados.</string>
+    <string name="notices_failed_format">La página de avisos de Avanza ha cambiado y AuriaBus no la entiende. Ábrela en la web.</string>
 </resources>

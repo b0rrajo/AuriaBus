@@ -79,3 +79,21 @@ data class OsmStopEntity(
     val lat: Double,
     val lon: Double,
 )
+
+/**
+ * Aviso descargado de la web de Avanza. [id] sale del título y [hash] del contenido: si cambia
+ * cualquiera de los dos, el aviso se considera nuevo y vuelve a salir sin leer.
+ * [position] es el orden en que los publica Avanza y [images] los carteles en base64, separados
+ * por salto de línea (se consultan aparte para no cargarlos al listar).
+ */
+@Entity(tableName = "notices")
+data class NoticeEntity(
+    @PrimaryKey val id: String,
+    val position: Int,
+    val title: String,
+    val body: String,
+    val images: String,
+    val hash: Int,
+    val firstSeen: Long,
+    val read: Boolean,
+)

@@ -13,6 +13,7 @@ cuando los datos tienen más de 12 horas (o al pulsar *Actualizar ahora* en **Da
 | Líneas, colores, paradas en orden, salidas desde cabecera por tipo de día | Web oficial de Avanza Ourense (el mismo servicio que usa `servicios-especiales.avanzagrupo.com/ourense`) | **Horario** |
 | Posición de las paradas | OpenStreetMap (Overpass), casando por nombre | — |
 | Hora de paso por paradas intermedias y posición de los buses | Estimación de AuriaBus | **Estimado** |
+| Avisos (cortes de calle, cambios de recorrido…) | Página `ourense.avanzagrupo.com/gl/avisos`, leída del HTML | — |
 | Tiempo real | Todavía ninguna fuente | **En vivo** (cuando exista) |
 
 Avanza solo publica **a qué hora sale cada bus de la cabecera** y por qué paradas pasa,
@@ -27,10 +28,23 @@ no cuándo pasa por cada una ni dónde están. Por eso:
   (sí en las listas). Si quedan entre dos paradas situadas, se colocan entre ellas.
 - Festivos: lista fija de nacionales, gallegos y los dos locales (Entroido y San Martiño);
   no recoge traslados ni cambios anuales.
+## Avisos
+
+La pestaña **Avisos** muestra lo que Avanza publica en su página de avisos. No hay RSS ni API,
+así que se lee el HTML: cada aviso es un `div.tab-pane` con `h4.warning-title` y
+`p.warning-detail`. Bastantes avisos son solo un cartel incrustado en base64, que la app
+decodifica y enseña al abrirlos.
+
+Cada aviso se identifica por su título y se guarda un hash de su contenido. Al actualizar
+(botón de la pantalla, o solo cada 6 horas al abrir la app) se comparan con los guardados:
+los nuevos o reescritos salen marcados como **NUEVO** y se cuentan en la chapa de la pestaña.
+Si la descarga falla se conservan los anteriores.
+
 ## Si Avanza cambia su web
 
 Todo lo que depende de ella está en `core/.../avanza/AvanzaApi.kt` (dos direcciones y los
-nombres de los campos). Si la descarga falla con «Avanza ha respondido algo que AuriaBus no
+nombres de los campos) y, para los avisos, en `core/.../avanza/AvanzaAvisos.kt` (los
+selectores del HTML). Si la descarga falla con «Avanza ha respondido algo que AuriaBus no
 entiende», abre la web con F12 → Network → Fetch/XHR y compara con ese fichero.
 
 ## Enchufar tiempo real
