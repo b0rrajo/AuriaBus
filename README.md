@@ -1,9 +1,10 @@
-# AuriaBus
+<p align="center">
+  <img src="https://github.com/b0rrajo/AuriaBus/blob/master/brand/simbolo-transparente.png" alt="BookShelf" width="100">
+</p>
+<h1 align="center">AuriaBus</h1>
+AuriaBus es la aplicacion destinada a los autobuses de "Avanza - Urbanos de Ourense" donde, en un mísmo lugar, consultar toda la informacion de: líneas, paradas, próximas llegadas, posición estimada de los buses y avisos
 
-App Android (Kotlin + Jetpack Compose) de los autobuses urbanos de Ourense: líneas,
-paradas, próximas llegadas y posición estimada de los buses.
-
-## De dónde salen los datos
+## Fuente de datos
 
 La app **no usa GTFS ni pide archivos**. Al abrirse descarga sola la red y la renueva
 cuando los datos tienen más de 12 horas (o al pulsar *Actualizar ahora* en **Datos**).
@@ -40,7 +41,7 @@ Cada aviso se identifica por su título y se guarda un hash de su contenido. Al 
 los nuevos o reescritos salen marcados como **NUEVO** y se cuentan en la chapa de la pestaña.
 Si la descarga falla se conservan los anteriores.
 
-## Si Avanza cambia su web
+## Cambios de la fuente por parte de la corporación
 
 Todo lo que depende de ella está en `core/.../avanza/AvanzaApi.kt` (dos direcciones y los
 nombres de los campos) y, para los avisos, en `core/.../avanza/AvanzaAvisos.kt` (los
